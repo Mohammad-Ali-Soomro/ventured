@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { signOutAction } from "@/server/actions/auth";
 
 export const NAV_ITEMS = [
   { label: "Command Center", path: "/", icon: LayoutDashboard },
@@ -119,8 +120,10 @@ export function Sidebar() {
 
             <button
               title="Sign out"
-              onClick={() => alert("Signed out")}
-              className="rounded-full p-1.5 text-ink-3 hover:bg-black/5 hover:text-ink transition-colors"
+              onClick={async () => {
+                await signOutAction();
+              }}
+              className="rounded-full p-1.5 text-ink-3 hover:bg-black/5 hover:text-ink transition-colors cursor-pointer"
             >
               <LogOut className="h-4 w-4 stroke-[1.75]" />
             </button>
@@ -204,8 +207,10 @@ export function Sidebar() {
                 </div>
               </div>
               <button
-                onClick={() => alert("Signed out")}
-                className="flex items-center gap-1.5 text-xs font-medium text-ink-3 hover:text-ink"
+                onClick={async () => {
+                  await signOutAction();
+                }}
+                className="flex items-center gap-1.5 text-xs font-medium text-ink-3 hover:text-ink cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
                 <span>Sign out</span>

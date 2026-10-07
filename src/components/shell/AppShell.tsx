@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Sidebar } from "./Sidebar";
 import { Topbar } from "./Topbar";
 
@@ -10,10 +11,17 @@ export interface AppShellProps {
 }
 
 export function AppShell({ children }: AppShellProps) {
+  const pathname = usePathname();
+  const isLoginPage = pathname === "/login";
+
+  if (isLoginPage) {
+    return <main className="relative min-h-screen w-full">{children}</main>;
+  }
+
   return (
     <div className="relative min-h-screen w-full selection:bg-champagne/30 selection:text-ink">
       {/* Fixed Full-Viewport Background Photo with 20% Paper Veil */}
-      <div className="fixed inset-0 -z-20 overflow-hidden pointer-events-none select-none">
+      <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none select-none">
         <Image
           src="/images/command.webp"
           alt="Ventured background canvas"
