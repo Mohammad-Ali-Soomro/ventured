@@ -32,7 +32,7 @@ export function PortfolioHealthMap({ brands }: { brands: BrandHealthItem[] }) {
         {brands.map((brand) => (
           <Link
             key={brand.id}
-            href={`/portfolio`}
+            href={`/portfolio/${brand.slug}`}
             className="group relative flex flex-col justify-between overflow-hidden rounded-[20px] border border-white/60 p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-white hover:shadow-md sm:flex-row sm:items-center"
           >
             {/* Background Campaign Image with Dark Legibility Veil */}

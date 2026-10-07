@@ -157,3 +157,80 @@ export function RightsStateChip({
     </span>
   );
 }
+
+export type BrandRightsState =
+  | "available_confirmed"
+  | "restricted"
+  | "committed"
+  | "rights_need_confirmation";
+
+export const BRAND_RIGHTS_STATE_CONFIG: Record<BrandRightsState, RightsStateConfig> = {
+  available_confirmed: {
+    label: "Available Confirmed",
+    textColor: "#047857",
+    bgColor: "rgba(4, 120, 87, 0.12)",
+    borderColor: "rgba(4, 120, 87, 0.25)",
+    icon: CheckCircle2,
+    description: "Rights verified and cleared available for licensing.",
+  },
+  restricted: {
+    label: "Restricted",
+    textColor: "#B7791F",
+    bgColor: "rgba(183, 121, 31, 0.12)",
+    borderColor: "rgba(183, 121, 31, 0.25)",
+    icon: HelpCircle,
+    description: "Subject to territorial restrictions or existing covenants.",
+  },
+  committed: {
+    label: "Committed",
+    textColor: "#6D28D9",
+    bgColor: "rgba(109, 40, 217, 0.12)",
+    borderColor: "rgba(109, 40, 217, 0.25)",
+    icon: Award,
+    description: "Committed under executed or binding license agreement.",
+  },
+  rights_need_confirmation: {
+    label: "Needs Confirmation",
+    textColor: "#C2410C",
+    bgColor: "rgba(194, 65, 12, 0.12)",
+    borderColor: "rgba(194, 65, 12, 0.25)",
+    icon: AlertTriangle,
+    description: "Potential registry conflict or incomplete chain of title.",
+  },
+};
+
+export interface BrandRightsChipProps extends React.HTMLAttributes<HTMLSpanElement> {
+  state: BrandRightsState;
+  showIcon?: boolean;
+}
+
+export function BrandRightsChip({
+  state,
+  showIcon = true,
+  className,
+  ...props
+}: BrandRightsChipProps) {
+  const config =
+    BRAND_RIGHTS_STATE_CONFIG[state] || BRAND_RIGHTS_STATE_CONFIG.rights_need_confirmation;
+  const Icon = config.icon;
+
+  return (
+    <span
+      className={cn(
+        "inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium tracking-tight border select-none transition-colors",
+        className
+      )}
+      style={{
+        color: config.textColor,
+        backgroundColor: config.bgColor,
+        borderColor: config.borderColor,
+      }}
+      title={config.description}
+      {...props}
+    >
+      {showIcon && <Icon className="h-3 w-3 shrink-0 stroke-[1.75]" />}
+      <span>{config.label}</span>
+    </span>
+  );
+}
+
