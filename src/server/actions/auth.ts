@@ -65,7 +65,7 @@ export async function signInAction(
           after: { email, role: email.startsWith("moses") ? "owner" : "operator" },
         });
 
-        redirect("/");
+        redirect("/command-center");
       }
 
       return { error: error.message };
@@ -81,7 +81,7 @@ export async function signInAction(
       });
     }
 
-    redirect("/");
+    redirect("/command-center");
   } catch (err: unknown) {
     // If redirect() was thrown, re-throw so Next.js performs navigation
     if (

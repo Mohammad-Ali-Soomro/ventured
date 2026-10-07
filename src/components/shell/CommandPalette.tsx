@@ -50,7 +50,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
   };
 
   const navItems = [
-    { label: "Command Center", path: "/", icon: LayoutDashboard, category: "Navigation" },
+    { label: "Command Center", path: "/command-center", icon: LayoutDashboard, category: "Navigation" },
     { label: "Portfolio", path: "/portfolio", icon: Briefcase, category: "Navigation" },
     { label: "Deals & Partners", path: "/deals", icon: Handshake, category: "Navigation" },
     { label: "IP & Rights", path: "/rights", icon: Scale, category: "Navigation" },

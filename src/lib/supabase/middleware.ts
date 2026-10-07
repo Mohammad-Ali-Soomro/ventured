@@ -49,10 +49,10 @@ export async function updateSession(request: NextRequest) {
     }
   }
 
-  // If user is authenticated and trying to access /login, redirect to /
+  // If user is authenticated and trying to access /login, redirect to /command-center
   if (user && isLoginPage) {
     const url = request.nextUrl.clone();
-    url.pathname = "/";
+    url.pathname = "/command-center";
     return NextResponse.redirect(url);
   }
 

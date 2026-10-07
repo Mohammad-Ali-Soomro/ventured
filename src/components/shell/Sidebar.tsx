@@ -21,7 +21,7 @@ import { cn } from "@/lib/utils";
 import { signOutAction } from "@/server/actions/auth";
 
 export const NAV_ITEMS = [
-  { label: "Command Center", path: "/", icon: LayoutDashboard },
+  { label: "Command Center", path: "/command-center", icon: LayoutDashboard },
   { label: "Portfolio", path: "/portfolio", icon: Briefcase },
   { label: "Deals & Partners", path: "/deals", icon: Handshake },
   { label: "IP & Rights", path: "/rights", icon: Scale },
@@ -37,8 +37,8 @@ export function Sidebar() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   const isActive = (path: string) => {
-    if (path === "/") {
-      return pathname === "/";
+    if (path === "/command-center") {
+      return pathname === "/" || pathname.startsWith("/command-center");
     }
     return pathname.startsWith(path);
   };

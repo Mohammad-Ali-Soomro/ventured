@@ -12,7 +12,9 @@ export function Topbar() {
 
   // Compute breadcrumb label
   const currentNav = NAV_ITEMS.find((item) =>
-    item.path === "/" ? pathname === "/" : pathname.startsWith(item.path)
+    item.path === "/command-center"
+      ? pathname === "/" || pathname.startsWith("/command-center")
+      : pathname.startsWith(item.path)
   );
 
   const sectionName = currentNav
