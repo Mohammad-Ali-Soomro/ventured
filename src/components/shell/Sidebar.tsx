@@ -24,11 +24,11 @@ export const NAV_ITEMS = [
   { label: "Command Center", path: "/command-center", icon: LayoutDashboard },
   { label: "Portfolio", path: "/portfolio", icon: Briefcase },
   { label: "Deals & Partners", path: "/deals", icon: Handshake },
-  { label: "IP & Rights", path: "/rights", icon: Scale },
+  { label: "IP & Rights", path: "/ip-rights", icon: Scale },
   { label: "Market Radar", path: "/market-radar", icon: Radar },
   { label: "Finance & Royalties", path: "/finance", icon: Receipt },
   { label: "Work & Approvals", path: "/work", icon: CheckSquare },
-  { label: "Ventured Super Intelligence", path: "/vsi", icon: Sparkles },
+  { label: "Ventured Super Intelligence", path: "/agents", icon: Sparkles },
   { label: "Operations", path: "/operations", icon: Sliders },
 ] as const;
 
@@ -42,6 +42,12 @@ export function Sidebar() {
     }
     if (path === "/market-radar") {
       return pathname.startsWith("/market-radar") || pathname.startsWith("/market");
+    }
+    if (path === "/ip-rights") {
+      return pathname.startsWith("/ip-rights") || pathname.startsWith("/rights");
+    }
+    if (path === "/agents") {
+      return pathname.startsWith("/agents") || pathname.startsWith("/vsi");
     }
     return pathname.startsWith(path);
   };

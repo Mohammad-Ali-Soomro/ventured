@@ -37,9 +37,10 @@ export async function updateSession(request: NextRequest) {
 
   const isLoginPage = request.nextUrl.pathname.startsWith("/login");
   const isDevStyleguide = request.nextUrl.pathname.startsWith("/dev/styleguide");
+  const isApiRoute = request.nextUrl.pathname.startsWith("/api");
 
-  // If user is not authenticated and trying to access protected route (except login and styleguide)
-  if (!user && !isLoginPage && !isDevStyleguide) {
+  // If user is not authenticated and trying to access protected route (except login, styleguide, and API endpoints)
+  if (!user && !isLoginPage && !isDevStyleguide && !isApiRoute) {
     // Check if demo cookie or placeholder env is active in demo mode
     const demoSession = request.cookies.get("ventured_demo_session");
     if (!demoSession) {
