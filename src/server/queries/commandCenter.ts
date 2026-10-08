@@ -1,5 +1,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { type RightsState } from "@/components/ui/StatusChip";
+import { getWorkStatsStore } from "@/server/work/store";
+import { getOpportunitiesStore } from "@/server/deals/store";
 
 export interface LiveConnectorStatus {
   id: string;
@@ -131,7 +133,8 @@ const FALLBACK_CONNECTORS: LiveConnectorStatus[] = [
 ];
 
 export async function getCommandCenterBannerData(): Promise<BannerData> {
-  let pendingCount = 4; // Moses' 4 approvals from seed
+  const stats = getWorkStatsStore();
+  let pendingCount = stats.pendingApprovalsCount;
   try {
     const supabase = await createClient();
     const { count } = await supabase
@@ -139,7 +142,7 @@ export async function getCommandCenterBannerData(): Promise<BannerData> {
       .select("*", { count: "exact", head: true })
       .eq("kind", "approval")
       .eq("status", "pending");
-    if (typeof count === "number") pendingCount = count;
+    if (typeof count === "number" && count > 0) pendingCount = count;
   } catch {
     // fallback
   }
@@ -174,23 +177,37 @@ export async function getCommandCenterBannerData(): Promise<BannerData> {
 }
 
 export async function getPipelineAtRisk(): Promise<PipelineAtRiskData> {
+  const opps = getOpportunitiesStore();
+  const atRisk = opps.filter(
+    (o) =>
+      o.isOverdue ||
+      !o.nextAction ||
+      o.rightsState === "rights_need_confirmation" ||
+      o.rightsState === "owner_estate_to_identify"
+  );
+  const overdueCount = opps.filter((o) => o.isOverdue).length;
+  const rightsNeedConfirmationCount = opps.filter(
+    (o) => o.rightsState === "rights_need_confirmation"
+  ).length;
+
   return {
-    count: 3,
+    count: atRisk.length,
     totalVolume: 1250000,
-    overdueCount: 1,
-    rightsNeedConfirmationCount: 3,
-    sourceLine: "Opportunities Filter // 3 Blocked",
-    lastRefreshed: "15:45 UTC",
+    overdueCount,
+    rightsNeedConfirmationCount,
+    sourceLine: "Opportunities Filter // Live Store",
+    lastRefreshed: "Live (reactive)",
   };
 }
 
 export async function getDecisionQueue(): Promise<DecisionQueueData> {
+  const stats = getWorkStatsStore();
   return {
-    pendingCount: 4,
-    oldestAgeDays: 3,
+    pendingCount: stats.pendingApprovalsCount,
+    oldestAgeDays: stats.oldestApprovalAgeDays,
     oldestItemTitle: "Ralph & Russo Purchase Agreement ($1.4M)",
     sourceLine: "Executive Approvals Queue",
-    lastRefreshed: "Live (5m ago)",
+    lastRefreshed: "Live (reactive)",
   };
 }
 
