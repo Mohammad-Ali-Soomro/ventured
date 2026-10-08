@@ -54,7 +54,7 @@ export function CommandPalette({ open, onOpenChange }: CommandPaletteProps) {
     { label: "Portfolio", path: "/portfolio", icon: Briefcase, category: "Navigation" },
     { label: "Deals & Partners", path: "/deals", icon: Handshake, category: "Navigation" },
     { label: "IP & Rights", path: "/rights", icon: Scale, category: "Navigation" },
-    { label: "Market Radar", path: "/market", icon: Radar, category: "Navigation" },
+    { label: "Market Radar", path: "/market-radar", icon: Radar, category: "Navigation" },
     { label: "Finance & Royalties", path: "/finance", icon: Receipt, category: "Navigation" },
     { label: "Work & Approvals", path: "/work", icon: CheckSquare, category: "Navigation" },
     { label: "Ventured Super Intelligence", path: "/vsi", icon: Sparkles, category: "Navigation" },

@@ -25,7 +25,7 @@ export const NAV_ITEMS = [
   { label: "Portfolio", path: "/portfolio", icon: Briefcase },
   { label: "Deals & Partners", path: "/deals", icon: Handshake },
   { label: "IP & Rights", path: "/rights", icon: Scale },
-  { label: "Market Radar", path: "/market", icon: Radar },
+  { label: "Market Radar", path: "/market-radar", icon: Radar },
   { label: "Finance & Royalties", path: "/finance", icon: Receipt },
   { label: "Work & Approvals", path: "/work", icon: CheckSquare },
   { label: "Ventured Super Intelligence", path: "/vsi", icon: Sparkles },
@@ -39,6 +39,9 @@ export function Sidebar() {
   const isActive = (path: string) => {
     if (path === "/command-center") {
       return pathname === "/" || pathname.startsWith("/command-center");
+    }
+    if (path === "/market-radar") {
+      return pathname.startsWith("/market-radar") || pathname.startsWith("/market");
     }
     return pathname.startsWith(path);
   };

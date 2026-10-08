@@ -1,0 +1,56 @@
+[
+  {
+    "docketNumber": "24-bk-10884",
+    "court": "U.S. Bankruptcy Court, District of Delaware",
+    "debtorName": "Express, Inc. & Affiliated Debtors",
+    "filingDate": "2024-04-22",
+    "status": "CHAPTER_11_SALE_MOTION",
+    "leadMark": "EXPRESS 1980 HERITAGE",
+    "classes": [25, 35],
+    "category": "Apparel & Specialty Retail",
+    "peakRevenueUsd": 1900000000,
+    "scheduleBAssets": [
+      { "assetType": "Trademark", "name": "EXPRESS", "regNumber": "1298412" },
+      { "assetType": "Trademark", "name": "EXP-DESIGN", "regNumber": "4129841" }
+    ],
+    "sourceUrl": "https://www.pacer.uscourts.gov/cases/24-bk-10884",
+    "docketUrl": "https://cases.ra.kroll.com/express",
+    "notes": "Debtor Section 363 motion to auction secondary portfolio marks and archival lookbooks."
+  },
+  {
+    "docketNumber": "23-bk-13359",
+    "court": "U.S. Bankruptcy Court, District of New Jersey",
+    "debtorName": "Bed Bath & Beyond Inc. (23-13359)",
+    "filingDate": "2023-04-23",
+    "status": "PLAN_CONFIRMED_LIQUIDATION",
+    "leadMark": "HARMON FACE VALUES",
+    "classes": [3, 35],
+    "category": "Health, Beauty & Cosmetics Discount",
+    "peakRevenueUsd": 240000000,
+    "scheduleBAssets": [
+      { "assetType": "Trademark", "name": "HARMON DISCOUNT", "regNumber": "2419821" },
+      { "assetType": "Trademark", "name": "FACE VALUES", "regNumber": "3194821" }
+    ],
+    "sourceUrl": "https://www.pacer.uscourts.gov/cases/23-bk-13359",
+    "docketUrl": "https://restructuring.ra.kroll.com/bbby",
+    "notes": "Harmon brand IP severed during restructuring; estate looking for digital / beauty licensee."
+  },
+  {
+    "docketNumber": "20-bk-11442",
+    "court": "U.S. Bankruptcy Court, District of New Jersey",
+    "debtorName": "Modell's Sporting Goods, Inc.",
+    "filingDate": "2020-03-11",
+    "status": "CHAPTER_7_CONVERSION",
+    "leadMark": "MODELL'S SPORTING GOODS",
+    "classes": [25, 28, 35],
+    "category": "Athletic Footwear & Sporting Goods",
+    "peakRevenueUsd": 750000000,
+    "scheduleBAssets": [
+      { "assetType": "Trademark", "name": "GOTTA GO TO MO'S", "regNumber": "2194821" },
+      { "assetType": "Trademark", "name": "MODELL'S", "regNumber": "1849201" }
+    ],
+    "sourceUrl": "https://www.pacer.uscourts.gov/cases/20-bk-11442",
+    "docketUrl": "https://cases.primeclerk.com/modells",
+    "notes": "Trustee liquidating remaining rights across footwear and Northeast athletic regional licensing."
+  }
+]

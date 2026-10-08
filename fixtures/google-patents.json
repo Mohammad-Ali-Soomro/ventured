@@ -1,0 +1,30 @@
+[
+  {
+    "patentId": "US-D452814-S",
+    "title": "Acoustic Speaker Enclosure Design",
+    "assignee": "Acoustic Research Corporation (Lapsed)",
+    "publicationDate": "2002-01-08",
+    "expirationDate": "2016-01-08",
+    "status": "EXPIRED_FEE_LAPSE",
+    "markAssociation": "ACOUSTIC RESEARCH AR-3",
+    "category": "Consumer Audio & Acoustic Innovation",
+    "cpcClasses": ["H04R1/02", "H04R9/06"],
+    "sourceUrl": "https://patents.google.com/patent/USD452814S/en",
+    "summary": "Historic Cambridge high-fidelity audio design patent and associated acoustic suspension brand equity.",
+    "notes": "Original patent protection expired into public domain; companion trademark eligible for audio gear brand licensing."
+  },
+  {
+    "patentId": "US-D388412-S",
+    "title": "Wristwatch Casing with Multi-Bezel Track",
+    "assignee": "Benrus Watch Company Estate",
+    "publicationDate": "1997-12-30",
+    "expirationDate": "2011-12-30",
+    "status": "EXPIRED_TERM",
+    "markAssociation": "BENRUS MILITARY HERITAGE",
+    "category": "Horology & Military Utility Goods",
+    "cpcClasses": ["G04B37/00", "A44C5/00"],
+    "sourceUrl": "https://patents.google.com/patent/USD388412S/en",
+    "summary": "Iconic Vietnam-era field watch casing design issued to U.S. armed forces.",
+    "notes": "Design in public domain; trademark portfolio held by legacy trust seeking tactical accessory licensee."
+  }
+]
