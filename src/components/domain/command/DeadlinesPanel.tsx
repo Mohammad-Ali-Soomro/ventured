@@ -45,16 +45,16 @@ export function DeadlinesPanel({ deadlines }: { deadlines: DeadlineItem[] }) {
                 key={item.id}
                 className="flex flex-col gap-2 py-3.5 sm:flex-row sm:items-center sm:justify-between transition-colors hover:bg-black/[0.02] rounded-xl px-2"
               >
-                <div className="flex items-start gap-3">
+                <div className="flex items-start gap-3 min-w-0 flex-1">
                   <span
                     className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${urgencyColor}`}
                     title={`Urgency: ${item.urgency}`}
                   />
-                  <div className="space-y-0.5">
-                    <p className="text-[13.5px] font-medium text-ink leading-snug">
+                  <div className="space-y-0.5 min-w-0 flex-1">
+                    <p className="text-[13.5px] font-medium text-ink leading-snug break-words">
                       {item.title}
                     </p>
-                    <div className="flex items-center gap-2 text-[11px] text-ink-3">
+                    <div className="flex flex-wrap items-center gap-2 text-[11px] text-ink-3">
                       <span>Owner: {item.ownerName}</span>
                       <span>•</span>
                       <span className="uppercase text-[10px] tracking-wider font-mono">
@@ -64,7 +64,7 @@ export function DeadlinesPanel({ deadlines }: { deadlines: DeadlineItem[] }) {
                   </div>
                 </div>
 
-                <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
+                <div className="flex items-center gap-3 self-end sm:self-auto shrink-0 pl-5 sm:pl-0">
                   <div className="flex items-center gap-1 font-mono text-[11px] text-ink-2 font-medium">
                     <Clock className="h-3 w-3 text-ink-3" />
                     <span>{item.dueDate}</span>

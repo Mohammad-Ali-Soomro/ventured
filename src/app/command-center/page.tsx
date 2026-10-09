@@ -67,8 +67,8 @@ export default async function CommandCenterPage() {
           automationHealth={automationHealth}
         />
 
-        {/* Main Operational Panels: Two-Column Desktop Grid */}
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        {/* Main Operational Panels: Responsive Grid */}
+        <div className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           {/* Left Column: Visual Overview */}
           <div className="space-y-6">
             <PortfolioHealthMap brands={portfolioHealth} />

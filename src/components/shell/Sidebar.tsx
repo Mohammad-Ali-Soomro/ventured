@@ -110,8 +110,21 @@ export function Sidebar() {
           </nav>
         </div>
 
-        {/* Bottom: User Chip (Moses, CEO) & Sign Out */}
-        <div className="border-t border-black/[0.06] pt-4">
+        {/* Bottom: About This Build link & User Chip */}
+        <div className="border-t border-black/[0.06] pt-3 space-y-2">
+          <Link
+            href="/about-this-build"
+            className={cn(
+              "flex items-center gap-2 rounded-xl px-2.5 py-1.5 text-[11px] font-mono transition-colors",
+              pathname === "/about-this-build"
+                ? "bg-champagne/15 text-champagne font-semibold"
+                : "text-ink-3 hover:bg-black/5 hover:text-ink"
+            )}
+          >
+            <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
+            <span className="truncate">About This Build (Owner)</span>
+          </Link>
+
           <div className="flex items-center justify-between rounded-2xl bg-white/50 p-2.5 shadow-[inset_0_0_0_1px_rgba(11,18,32,0.04)] backdrop-blur-md">
             <div className="flex items-center gap-2.5 overflow-hidden">
               <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-white font-serif text-sm">
@@ -203,6 +216,23 @@ export function Sidebar() {
                 );
               })}
             </nav>
+
+            {/* Mobile About This Build Link */}
+            <div className="pt-1 pb-3">
+              <Link
+                href="/about-this-build"
+                onClick={() => setMobileOpen(false)}
+                className={cn(
+                  "flex items-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-mono transition-colors",
+                  pathname === "/about-this-build"
+                    ? "bg-champagne/15 text-champagne font-semibold"
+                    : "text-ink-3 hover:bg-black/5 hover:text-ink"
+                )}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-champagne" />
+                <span>About This Build (Owner Dossier)</span>
+              </Link>
+            </div>
 
             {/* Mobile User Chip */}
             <div className="border-t border-black/[0.06] pt-4 flex items-center justify-between">

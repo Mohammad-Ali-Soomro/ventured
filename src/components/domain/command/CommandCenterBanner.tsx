@@ -23,6 +23,8 @@ export function CommandCenterBanner({ data }: { data: BannerData }) {
             alt="Command Center background"
             fill
             priority
+            placeholder="blur"
+            blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMEExNDI4Ii8+PC9zdmc+"
             sizes="100vw"
             className="object-cover object-center brightness-[0.92] contrast-[1.05]"
           />

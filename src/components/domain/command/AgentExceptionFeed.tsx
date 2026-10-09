@@ -69,10 +69,10 @@ export function AgentExceptionFeed({
           return (
             <div
               key={item.id}
-              className="flex flex-col gap-3 py-3.5 sm:flex-row sm:items-center sm:justify-between transition-colors hover:bg-black/[0.02] rounded-xl px-2"
+              className="flex flex-col gap-3 py-3.5 transition-colors hover:bg-black/[0.02] rounded-xl px-2 xl:flex-row xl:items-center xl:justify-between"
             >
               {/* Agent Name, Status Icon & Summary */}
-              <div className="flex items-start gap-3 max-w-xl">
+              <div className="flex items-start gap-3 min-w-0 flex-1">
                 <div
                   className={`mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full ${
                     isFailed
@@ -91,13 +91,13 @@ export function AgentExceptionFeed({
                   )}
                 </div>
 
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <span className="font-semibold text-[13.5px] text-ink">
+                <div className="space-y-1 min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-semibold text-[13.5px] text-ink truncate">
                       {item.agentName}
                     </span>
                     <span
-                      className={`rounded-md px-2 py-0.2 text-[10px] font-mono uppercase tracking-wider ${
+                      className={`rounded-md px-2 py-0.2 text-[10px] font-mono uppercase tracking-wider shrink-0 ${
                         isFailed
                           ? "bg-[#C2410C]/10 text-[#C2410C]"
                           : isApproved
@@ -111,7 +111,7 @@ export function AgentExceptionFeed({
                         ? "Run Failed"
                         : "Awaiting Human Sign-off"}
                     </span>
-                    <span className="font-mono text-[10px] text-ink-3">
+                    <span className="font-mono text-[10px] text-ink-3 shrink-0">
                       {item.timestamp}
                     </span>
                   </div>
@@ -121,7 +121,7 @@ export function AgentExceptionFeed({
                   </p>
 
                   {item.errorMessage && (
-                    <p className="font-mono text-[11px] text-[#C2410C]">
+                    <p className="font-mono text-[11px] text-[#C2410C] break-words">
                       {item.errorMessage}
                     </p>
                   )}
@@ -129,7 +129,7 @@ export function AgentExceptionFeed({
               </div>
 
               {/* Action Buttons */}
-              <div className="flex items-center gap-2 self-end sm:self-auto shrink-0">
+              <div className="flex flex-wrap items-center gap-2 self-start xl:self-center shrink-0 pl-11 xl:pl-0">
                 {item.canApprove && !isApproved && (
                   <PillButton
                     variant="solid"
@@ -143,7 +143,7 @@ export function AgentExceptionFeed({
                 )}
 
                 {isApproved && (
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700 font-medium">
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] text-emerald-700 font-medium bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Audit Recorded
                   </span>
@@ -152,7 +152,7 @@ export function AgentExceptionFeed({
                 <PillButton
                   variant="glass"
                   size="md"
-                  href="/vsi"
+                  href="/agents"
                   rightIcon={<ExternalLink className="h-3.5 w-3.5 text-ink-3" />}
                 >
                   Open
